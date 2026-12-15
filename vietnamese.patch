@@ -1,0 +1,374 @@
+diff --git a/src-tauri/Info.plist b/src-tauri/Info.plist
+index 2176a05..19f1c06 100644
+--- a/src-tauri/Info.plist
++++ b/src-tauri/Info.plist
+@@ -18,6 +18,7 @@
+     <string>ko</string>
+     <string>ru</string>
+     <string>tr</string>
++    <string>vi</string>
+   </array>
+ 
+   <!-- 注册 ccswitch:// 自定义 URL 协议，用于深链接导入 -->
+diff --git a/src-tauri/src/settings.rs b/src-tauri/src/settings.rs
+index 50c0bbf..b7a714c 100644
+--- a/src-tauri/src/settings.rs
++++ b/src-tauri/src/settings.rs
+@@ -519,7 +519,7 @@ pub struct UsageDisplaySettings {
+ 
+ /// 界面支持的语言，顺序同设置页下拉。前端 `src/i18n/languages.ts` 的 `LANGUAGES`
+ /// 由 `tray::tests::languages_match_shared_fixture` 生成的 `tests/config/languages.json` 比对。
+-pub(crate) const LANGUAGES: &[&str] = &["zh", "zh-TW", "en", "de", "ja", "ko", "ru", "tr"];
++pub(crate) const LANGUAGES: &[&str] = &["zh", "zh-TW", "en", "de", "ja", "ko", "ru", "tr", "vi"];
+ 
+ /// 应用设置结构
+ ///
+diff --git a/src-tauri/src/tray.rs b/src-tauri/src/tray.rs
+index ce7d2c5..55e275a 100644
+--- a/src-tauri/src/tray.rs
++++ b/src-tauri/src/tray.rs
+@@ -186,6 +186,8 @@ fn map_locale_to_tray_language(locale: &str) -> &'static str {
+         "ja"
+     } else if locale == "ko" || locale.starts_with("ko-") {
+         "ko"
++    } else if locale == "vi" || locale.starts_with("vi-") {
++        "vi"
+     } else if locale == "tr" || locale.starts_with("tr-") {
+         "tr"
+     } else if locale == "ru" || locale.starts_with("ru-") {
+@@ -490,6 +492,75 @@ impl TrayTexts {
+                 date_format: "%d.%m",
+                 quota_used: false,
+             },
++            "vi" => Self {
++                show_main: "Mở CC Switch",
++                open_website: "Mở trang web chính thức",
++                lightweight_mode: "Chế độ gọn nhẹ",
++                quit: "Thoát CC Switch",
++                quit_stops_routing: "Thoát CC Switch (dừng dịch vụ định tuyến)",
++                install_update: "Khởi động lại để cập nhật lên v{version}",
++                projects_label: "Dự án",
++                no_project_label: "Không có dự án",
++                header_direct: "Trực tiếp",
++                header_route: "Định tuyến",
++                header_failover: "Định tuyến · Đã bật chuyển đổi dự phòng",
++                header_stack: "Tổng hợp · Nhà cung cấp mặc định",
++                header_stack_default: "Tổng hợp · Mặc định: {name}",
++                failover_note: "Tự động chọn từ hàng đợi. Bạn có thể thay đổi trong trang ứng dụng.",
++                mode_route: "Định tuyến",
++                mode_stack: "Tổng hợp",
++                needs_routing_suffix: " (cần định tuyến)…",
++                official_blocked_suffix: " (gói chính thức không dùng định tuyến)",
++                direct_only_suffix: " (chỉ kết nối trực tiếp)",
++                open_app_page: "Mở trang {app}",
++                add_provider: "Thêm nhà cung cấp…",
++                almost_out: "sắp hết",
++                needs_attention: "cần chú ý",
++                problem_service_down: "Dịch vụ định tuyến chưa chạy (cổng {port})",
++                problem_attach_failed: "{app}: Không thể kết nối lại ở chế độ {mode} khi khởi động. Đã quay về kết nối trực tiếp.",
++                problem_switch_failed: "Không thể chuyển {app}: {reason}",
++                problem_more: "Còn {count} vấn đề. Mở CC Switch để xem.",
++                tooltip_problem: "CC Switch · Cần chú ý: {problem}",
++                feedback_switched: "{app} đã chuyển sang {name}. Khởi động lại {app} để áp dụng.",
++                feedback_stack_default: "{name} hiện là nhà cung cấp mặc định của {app}. Khởi động lại {app} để áp dụng.",
++                feedback_profile: "Đã áp dụng dự án {name} cho {app}",
++                feedback_added: "Đã thêm {name} vào {app}",
++                header_additive: "Nhấn để thêm vào cấu hình",
++                additive_unavailable: "Không đọc được tệp cấu hình",
++                added_count: "Đã thêm {count}",
++                added_label: "Đã thêm",
++                tier_five_hour: "5 giờ",
++                tier_weekly: "Hằng tuần",
++                tier_fable: "Fable",
++                tier_monthly: "Hằng tháng",
++                tier_kimi_monthly_total: "Tổng tháng",
++                tier_kimi_monthly_code: "Lập trình trong tháng",
++                tier_thirty_day: "30 ngày",
++                tier_credits: "Tín dụng",
++                tier_gemini_pro: "Pro",
++                tier_gemini_flash: "Flash",
++                tier_gemini_flash_lite: "Flash Lite",
++                tier_premium: "Tín dụng",
++                tier_agy_gemini_five_hour: "Gemini 5 giờ",
++                tier_agy_gemini_weekly: "Gemini hằng tuần",
++                tier_agy_third_party_five_hour: "Claude 5 giờ",
++                tier_agy_third_party_weekly: "Claude hằng tuần",
++                tier_agy_argon_weekly: "Argon hằng tuần",
++                tier_left: "{label} còn {value}%",
++                tier_used: "{label} đã dùng {value}%",
++                tier_used_up: "Đã dùng hết {label}",
++                balance: "Số dư {value}",
++                plan_expired: "Gói đã hết hạn",
++                used_amount: "Đã dùng: {value}",
++                quota_failed: "Không lấy được hạn mức",
++                quota_failed_login_expired: "Không lấy được hạn mức vì phiên đăng nhập đã hết hạn",
++                quota_failed_token_refresh_pending: "Đang chờ làm mới token để lấy hạn mức",
++                quota_failed_gemini_cli_discontinued: "Không lấy được hạn mức vì Gemini CLI đã ngừng hỗ trợ tài khoản cá nhân",
++                reset_on_date: "Hạn mức {label} đặt lại vào ngày {when}",
++                reset_at_time: "Hạn mức {label} đặt lại lúc {when}",
++                date_format: "%d/%m",
++                quota_used: false,
++            },
+             "tr" => Self {
+                 show_main: "CC Switch'i aç",
+                 open_website: "Resmî web sitesini aç",
+diff --git a/src-tauri/src/tray/tests.rs b/src-tauri/src/tray/tests.rs
+index 48794ab..223e7c6 100644
+--- a/src-tauri/src/tray/tests.rs
++++ b/src-tauri/src/tray/tests.rs
+@@ -227,6 +227,8 @@ fn languages_match_shared_fixture() {
+         "kok",
+         "tr",
+         "tr-TR",
++        "vi",
++        "vi-VN",
+         "ru",
+         "ru-RU",
+         "de",
+diff --git a/src-tauri/src/tray_panel.rs b/src-tauri/src/tray_panel.rs
+index 35230da..d3affac 100644
+--- a/src-tauri/src/tray_panel.rs
++++ b/src-tauri/src/tray_panel.rs
+@@ -136,6 +136,29 @@ impl PanelTexts {
+                 pace_fast: "{elapsed}% elapsed ({diff}% over pace, rapid)",
+                 pace_on_pace: "{elapsed}% elapsed (on pace)",
+             },
++            "vi" => Self {
++                switch_provider: "Chuyển nhà cung cấp",
++                search_placeholder: "Tìm nhà cung cấp…",
++                in_use: "Đang dùng",
++                no_match: "Không có nhà cung cấp phù hợp",
++                open_main: "Mở cửa sổ chính",
++                quit: "Thoát",
++                settings: "Cài đặt",
++                lightweight_mode: "Chế độ gọn nhẹ",
++                open_panel: "Mở bảng điều khiển nhanh",
++                config_tab: "Cấu hình",
++                usage_tab: "Mức sử dụng",
++                resets_in: "Đặt lại sau {when}",
++                duration_days: "{n} ngày",
++                duration_hours: "{n} giờ",
++                duration_minutes: "{n} phút",
++                duration_sep: " ",
++                reset_credits: "Còn {count} lượt đặt lại",
++                pace_behind: "Đã qua {elapsed}% thời gian (dùng ít hơn dự kiến {diff}%)",
++                pace_ahead: "Đã qua {elapsed}% thời gian (dùng nhiều hơn dự kiến {diff}%)",
++                pace_fast: "Đã qua {elapsed}% thời gian (vượt {diff}%, đang dùng rất nhanh)",
++                pace_on_pace: "Đã qua {elapsed}% thời gian (đúng dự kiến)",
++            },
+             "tr" => Self {
+                 switch_provider: "Sağlayıcı değiştir",
+                 search_placeholder: "Sağlayıcı ara…",
+diff --git a/src/i18n/index.ts b/src/i18n/index.ts
+index 0404950..e26d124 100644
+--- a/src/i18n/index.ts
++++ b/src/i18n/index.ts
+@@ -16,6 +16,7 @@ const LOCALE_LOADERS: Record<
+   ja: () => import("./locales/ja.json"),
+   ko: () => import("./locales/ko.json"),
+   ru: () => import("./locales/ru.json"),
++  vi: () => import("./locales/vi.json"),
+   tr: () => import("./locales/tr.json"),
+   zh: () => import("./locales/zh.json"),
+   "zh-TW": () => import("./locales/zh-TW.json"),
+diff --git a/src/i18n/languages.ts b/src/i18n/languages.ts
+index 4198cd1..1391cff 100644
+--- a/src/i18n/languages.ts
++++ b/src/i18n/languages.ts
+@@ -17,6 +17,7 @@ export const LANGUAGES = [
+   { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
+   { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
+   { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
++  { id: "vi", labelKey: "settings.languageOptionVietnamese", locale: "vi-VN" },
+ ] as const;
+ 
+ export type Language = (typeof LANGUAGES)[number]["id"];
+diff --git a/src/i18n/locales/de.json b/src/i18n/locales/de.json
+index 90b2e2f..b1c62f4 100644
+--- a/src/i18n/locales/de.json
++++ b/src/i18n/locales/de.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "Daten aktualisiert",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/en.json b/src/i18n/locales/en.json
+index 6cdde59..9deafd7 100644
+--- a/src/i18n/locales/en.json
++++ b/src/i18n/locales/en.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "Data refreshed",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/ja.json b/src/i18n/locales/ja.json
+index 22b7aac..883afa8 100644
+--- a/src/i18n/locales/ja.json
++++ b/src/i18n/locales/ja.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "データを更新しました",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/ko.json b/src/i18n/locales/ko.json
+index dfcb2e9..5cc2a2b 100644
+--- a/src/i18n/locales/ko.json
++++ b/src/i18n/locales/ko.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "데이터를 새로 고쳤습니다",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/ru.json b/src/i18n/locales/ru.json
+index 813c27d..b1641c7 100644
+--- a/src/i18n/locales/ru.json
++++ b/src/i18n/locales/ru.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "Данные обновлены",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/tr.json b/src/i18n/locales/tr.json
+index eeacd1f..2e4db54 100644
+--- a/src/i18n/locales/tr.json
++++ b/src/i18n/locales/tr.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "Veriler yenilendi",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/zh-TW.json b/src/i18n/locales/zh-TW.json
+index 00a8a50..15fab6e 100644
+--- a/src/i18n/locales/zh-TW.json
++++ b/src/i18n/locales/zh-TW.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "資料已重新整理",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/src/i18n/locales/zh.json b/src/i18n/locales/zh.json
+index d285737..237ba1f 100644
+--- a/src/i18n/locales/zh.json
++++ b/src/i18n/locales/zh.json
+@@ -1002,6 +1002,7 @@
+     "autoReload": "数据已刷新",
+     "languageOptionChinese": "简体中文",
+     "languageOptionTraditionalChinese": "繁體中文",
++    "languageOptionVietnamese": "Tiếng Việt",
+     "languageOptionEnglish": "English",
+     "languageOptionJapanese": "日本語",
+     "languageOptionTurkish": "Türkçe",
+diff --git a/tests/components/Vietnamese.test.tsx b/tests/components/Vietnamese.test.tsx
+new file mode 100644
+index 0000000..ff71437
+--- /dev/null
++++ b/tests/components/Vietnamese.test.tsx
+@@ -0,0 +1,41 @@
++import { render, screen, fireEvent } from "@testing-library/react";
++import { it, expect, vi } from "vitest";
++import { GeneralSection } from "@/components/settings/sections/GeneralSection";
++import type { SettingsFormState } from "@/hooks/useSettings";
++import i18n, { i18nReady, syncLanguageFromSettings } from "@/i18n";
++
++vi.mock("@/components/theme-provider", () => ({
++  useTheme: () => ({ theme: "system", setTheme: vi.fn() }),
++}));
++vi.mock("@/components/settings/TerminalSettings", () => ({
++  TerminalSelect: () => null,
++}));
++
++it("offers Tiếng Việt in General and auto-saves vi", async () => {
++  await i18nReady;
++  await syncLanguageFromSettings("en");
++  const save = vi.fn(async ({ language }) => {
++    await syncLanguageFromSettings(language);
++    return true;
++  });
++  const settings = { language: "en", showInTray: true } as SettingsFormState;
++  const view = render(
++    <GeneralSection settings={settings} onAutoSave={save} onOpenApps={vi.fn()} />,
++  );
++  const scroll = HTMLElement.prototype.scrollIntoView;
++  HTMLElement.prototype.scrollIntoView = vi.fn();
++  try {
++    fireEvent.keyDown(screen.getByRole("combobox", { name: "Language" }), {
++      key: "ArrowDown",
++    });
++    const option = await screen.findByRole("option", { name: "Tiếng Việt" });
++    fireEvent.keyDown(option, { key: "Enter" });
++    expect(save).toHaveBeenCalledWith({ language: "vi" });
++    await screen.findByRole("combobox", { name: "Ngôn ngữ" });
++  } finally {
++    view.unmount();
++    HTMLElement.prototype.scrollIntoView = scroll;
++    await i18n.changeLanguage("en");
++    localStorage.clear();
++  }
++});
+diff --git a/tests/config/languages.json b/tests/config/languages.json
+index 6121271..49b4bbc 100644
+--- a/tests/config/languages.json
++++ b/tests/config/languages.json
+@@ -7,7 +7,8 @@
+     "ja",
+     "ko",
+     "ru",
+-    "tr"
++    "tr",
++    "vi"
+   ],
+   "localeToLanguage": {
+     "": "zh",
+@@ -32,6 +33,8 @@
+     "kok": "en",
+     "tr": "tr",
+     "tr-TR": "tr",
++    "vi": "vi",
++    "vi-VN": "vi",
+     "ru": "ru",
+     "ru-RU": "ru",
+     "de": "de",
+diff --git a/tests/i18n/vietnamese.test.ts b/tests/i18n/vietnamese.test.ts
+new file mode 100644
+index 0000000..17df887
+--- /dev/null
++++ b/tests/i18n/vietnamese.test.ts
+@@ -0,0 +1,17 @@
++import { afterEach, expect, it } from "vitest";
++import i18n, { i18nReady, syncLanguageFromSettings } from "@/i18n";
++import { languageFromLocale } from "@/i18n/languages";
++
++afterEach(() => localStorage.clear());
++
++it("loads Vietnamese and restores it after switching languages", async () => {
++  await i18nReady;
++  expect(languageFromLocale("vi-VN")).toBe("vi");
++  for (const code of ["vi", "en", "vi"]) {
++    await syncLanguageFromSettings(code);
++    expect(localStorage.getItem("language")).toBe(code);
++    expect(document.documentElement.lang).toBe(code);
++    expect(i18n.t("common.save")).toBe(code === "vi" ? "Lưu" : "Save");
++    expect(i18n.t("settings.languageOptionVietnamese")).toBe("Tiếng Việt");
++  }
++});
