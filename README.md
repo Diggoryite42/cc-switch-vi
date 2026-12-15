@@ -1,61 +1,55 @@
-# CC Switch tiếng Việt
+# Thêm Tiếng Việt vào CC Switch đang dùng
 
-Bản cộng đồng cho **Windows 10/11 x64**, dựa trên [CC Switch 4.0.55](https://github.com/farion1231/cc-switch/releases/tag/v4.0.55). Thêm **Tiếng Việt** vào danh sách ngôn ngữ, menu khay hệ thống và bảng điều khiển nhanh. Vẫn chọn được các ngôn ngữ gốc.
+Dành cho **CC Switch 4.0.55 trên Windows x64**. Gói này thêm **Tiếng Việt** ngay dưới Türkçe và giữ đủ tám ngôn ngữ cũ. Bạn vẫn mở CC Switch bằng biểu tượng quen thuộc.
 
 ## Cài bằng một lệnh
 
-Mở **PowerShell** bằng tài khoản thường, dán lệnh này rồi nhấn Enter.
+Thoát hẳn CC Switch bằng **Quit CC Switch** ở khay hệ thống. Mở **PowerShell**, dán dòng sau và nhấn Enter.
 
 ~~~powershell
-irm https://raw.githubusercontent.com/Diggoryite42/cc-switch-vi/v4.0.55-vi.1/install.ps1 | iex
+irm https://raw.githubusercontent.com/Diggoryite42/cc-switch-vi/v4.0.55-patch.1/install.ps1 | iex
 ~~~
 
-1. Nếu CC Switch đang mở, nhấp chuột phải vào biểu tượng ở khay hệ thống và chọn **Quit CC Switch**.
-2. Mở Start, tìm **CC Switch VI**.
-3. Vào **Settings → General → Language → Tiếng Việt**. Lựa chọn được lưu tự động.
+Mở lại **CC Switch → Settings → General → Language → Tiếng Việt**. Ứng dụng tự lưu lựa chọn trong WebView. Nếu xóa dữ liệu WebView, bạn có thể cần chọn lại.
 
-Lệnh trên chạy [mã PowerShell](install.ps1) tải từ GitHub. Bạn có thể đọc trước hoặc [tải EXE thủ công](https://github.com/Diggoryite42/cc-switch-vi/releases/tag/v4.0.55-vi.1). Bản cộng đồng chưa ký số. Trình cài kiểm tra SHA-256 của EXE, đặt ứng dụng trong `%LOCALAPPDATA%\Programs\CC Switch VI` và tạo lối tắt trong Start. Ứng dụng cần Microsoft Edge WebView2 Runtime.
+![Tiếng Việt nằm ngay dưới Türkçe](languages.png)
 
-**Lưu ý về dữ liệu**  
-Hai bản có tệp chương trình riêng nhưng dùng chung cấu hình, tài khoản và cơ sở dữ liệu CC Switch. Thay đổi trong ứng dụng có thể ảnh hưởng đến cả hai bản. Chỉ mở một bản mỗi lần. Nếu bạn đang dùng phiên bản khác, hãy sao lưu trước và tránh mở dữ liệu của bản mới hơn bằng 4.0.55.
+![Giao diện cài đặt sau khi chọn tiếng Việt và mở lại](settings.png)
 
-## Gỡ bản tiếng Việt
+## Trước khi cài
 
-Thoát CC Switch VI từ khay hệ thống rồi chạy trong PowerShell.
+- Đây là bản vá cộng đồng. Lệnh chạy [mã PowerShell](install.ps1) từ GitHub và **thay đổi tài nguyên trong cc-switch.exe** vì ứng dụng đóng gói sẵn các bản dịch. Trình cài không tải EXE, không tạo ứng dụng hay lối tắt mới và không sửa dữ liệu tài khoản.
+- Trình cài kiểm tra SHA-256 của EXE gốc, gói tài nguyên và kết quả trước khi thay tệp. Nếu mã băm không khớp, lệnh dừng. Bản gốc được lưu cạnh EXE với tên `cc-switch.exe.original-4.0.55.bak`.
+- Menu gốc ở khay hệ thống, ghi chú phiên bản và một số thông báo từ dịch vụ có thể vẫn dùng ngôn ngữ khác. Bản dịch có sử dụng dịch máy.
+- Cập nhật CC Switch có thể ghi đè bản vá. Tránh hạ phiên bản chỉ để dùng gói này.
+- Nếu dùng thư mục tùy chỉnh, thay đường dẫn mẫu dưới đây bằng đường dẫn thực. Bạn cần quyền ghi vào thư mục cài đặt.
 
 ~~~powershell
-irm https://raw.githubusercontent.com/Diggoryite42/cc-switch-vi/v4.0.55-vi.1/uninstall.ps1 | iex
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Diggoryite42/cc-switch-vi/v4.0.55-patch.1/install.ps1))) -ExePath 'D:\Apps\CC Switch\cc-switch.exe'
 ~~~
 
-Lệnh gỡ giữ nguyên ứng dụng gốc và dữ liệu dùng chung.
+## Hoàn tác
 
-## Bản dịch và mã nguồn
-
-- [vi.json](vi.json) chứa 5.093 chuỗi giao diện. Một phần được dịch máy và có thể còn câu chưa tự nhiên. Một số thông báo nội bộ, nội dung từ nhà cung cấp và ghi chú phiên bản có thể vẫn hiện bằng ngôn ngữ gốc.
-- [vietnamese.patch](vietnamese.patch) đăng ký ngôn ngữ, thêm bản dịch khay hệ thống và các bài kiểm thử. CC Switch đóng gói giao diện khi biên dịch nên không thể chỉ chép JSON cạnh EXE.
-- Bản phát hành này cố định ở 4.0.55. Các bản cập nhật chính thức có thể chưa có tiếng Việt.
-
-### Tự biên dịch
-
-Dùng Developer PowerShell for VS 2022 (x64) với C++ Build Tools, Windows SDK, Rust MSVC, Node.js và pnpm 10.12.3. Từ thư mục repo này, chạy từng lệnh dưới đây và dừng nếu gặp lỗi.
+Chọn lại ngôn ngữ cũ rồi thoát hẳn CC Switch. Dán lệnh sau vào PowerShell để phục hồi EXE gốc. Có thể thêm `-ExePath` như trên.
 
 ~~~powershell
-git clone --depth 1 --branch v4.0.55 https://github.com/farion1231/cc-switch.git upstream
-git -C upstream rev-parse HEAD
-# 82082b4c32a037206b04cfa071ebbde67ec785dd
-git -C upstream apply --check ../vietnamese.patch
-git -C upstream apply ../vietnamese.patch
-Copy-Item vi.json upstream/src/i18n/locales/vi.json
-Set-Location upstream
-pnpm install --frozen-lockfile
-pnpm vitest run tests/config/languages.test.ts tests/config/localeParity.test.ts tests/config/localeCoverage.test.ts tests/i18n tests/hooks/useSettingsForm.test.tsx tests/components/Vietnamese.test.tsx
-pnpm run build:renderer
-$env:CARGO_PROFILE_RELEASE_LTO = 'false'
-cargo build -j 2 --config profile.release.package.cc-switch.codegen-units=256 --config profile.release.package.cc-switch.opt-level=1 --release --locked --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Diggoryite42/cc-switch-vi/v4.0.55-patch.1/install.ps1))) -Restore
 ~~~
 
-Tệp đầu ra là `upstream/src-tauri/target/release/cc-switch.exe`. Khi dùng riêng, đặt một tệp `portable.ini` cạnh EXE để ứng dụng nhận diện bản portable.
+## Tự kiểm chứng
 
-### Ghi công
+[build.py](build.py) nén lại một nhóm tài nguyên web bằng Brotli để có chỗ cho [vi.json](vi.json). Chỉ hai mô-đun giao diện đổi nội dung sau khi giải nén, gồm danh sách ngôn ngữ và bộ nạp bản dịch. Mã máy và kích thước EXE giữ nguyên. Có thể tạo lại `vi.resources` từ thư mục repo với Python 3.12 và EXE gốc.
 
-[CC Switch](https://github.com/farion1231/cc-switch) của Jason Young và các cộng tác viên, theo [giấy phép MIT](LICENSE). Bản dịch kế thừa các câu còn phù hợp từ [đóng góp tiếng Việt của luongs3](https://github.com/farion1231/cc-switch/pull/3713).
+~~~powershell
+python -m pip install Brotli==1.2.1
+python build.py "$env:LOCALAPPDATA\Programs\CC Switch\cc-switch.exe"
+Get-FileHash vi.resources
+~~~
+
+| Tệp | SHA-256 |
+| --- | --- |
+| EXE gốc | `025A6BC70F339B21ADD150AE9176E3D9690CC397CDBD9908BC8AE90818F4E7AA` |
+| vi.resources | `0127329A0E74A6970D6BE4C3012A8CF323011D788EF87A826C028A1C16D91CC9` |
+| EXE sau khi thêm tiếng Việt | `6D1102DF9BABEC272D07BC4E3651EB3251BDDCD62F32A2707EA17BD2399CDBD3` |
+
+Tài nguyên từ [CC Switch 4.0.55](https://github.com/farion1231/cc-switch/releases/tag/v4.0.55) của Jason Young và các cộng tác viên, theo [giấy phép MIT](LICENSE). Bản dịch kế thừa một phần [đóng góp của luongs3](https://github.com/farion1231/cc-switch/pull/3713).
